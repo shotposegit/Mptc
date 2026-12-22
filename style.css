@@ -393,3 +393,45 @@ body {
   pointer-events: none;
   opacity: 0;
 }
+
+.online-btn {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #532ab9;
+  color: #fff;
+  font: 700 16px "Bitter", serif;
+  cursor: pointer;
+}
+
+.online-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.online-msg {
+  color: #71829e;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.online-msg:empty {
+  display: none;
+}
+
+body {
+  overflow: auto;
+}
+
+.remove-btn {
+  display: block;
+  margin: 10px auto 0;
+  border: 0;
+  background: none;
+  color: #71829e;
+  text-decoration: underline;
+  cursor: pointer;
+}

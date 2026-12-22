@@ -27,7 +27,7 @@
               <use xlink:href="#icon-heart-o"></use>
             </svg>
           </div>
-          <a :href="currentTrack.url" target="_blank" class="player-controls__item">
+          <a v-show="currentTrack.url" :href="currentTrack.url" target="_blank" class="player-controls__item">
             <svg class="icon">
               <use xlink:href="#icon-link"></use>
             </svg>
@@ -63,6 +63,13 @@
         </div>
         <div class="progress__time">{{ currentTime }}</div>
       </div>
+      <button type="button" class="online-btn" @click="playRandomOnline" :disabled="isLoading">
+        {{ isLoading ? 'Finding songs…' : 'Play random online songs' }}
+      </button>
+      <button type="button" class="online-btn" @click="$refs.picker.click()">Add songs</button>
+      <input type="file" ref="picker" accept="audio/*" multiple hidden @change="addSongs">
+      <button type="button" class="remove-btn" v-if="currentTrack.local" @click="removeSong">Remove this song</button>
+      <p class="online-msg" role="status">{{ message }}</p>
       <div v-cloak></div>
     </div>
   </div>
